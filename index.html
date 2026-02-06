@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miss You 💖</title>
+
+<style>
+/* ===== Body ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(120deg,
+        #ff9a9e,
+        #ff6a88,
+        #ff99ac,
+        #fbc2eb,
+        #f78fb3
+    );
+    background-size: 400% 400%;
+    animation: bgMove 14s ease infinite;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== Heartbeat ===== */
+@keyframes heartbeat {
+    0%   { transform: scale(1); }
+    25%  { transform: scale(1.05); }
+    50%  { transform: scale(1); }
+    75%  { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+/* ===== Card ===== */
+.card {
+    background: linear-gradient(135deg, #ffffff, #fff0f6);
+    padding: 55px 45px;
+    border-radius: 30px;
+    text-align: center;
+    width: 90%;
+    max-width: 380px;
+    box-shadow:
+        0 20px 40px rgba(255, 118, 180, 0.35),
+        inset 0 0 0 1px rgba(255, 118, 180, 0.15);
+    animation: heartbeat 2.8s ease-in-out infinite;
+}
+
+/* ===== Button ===== */
+button {
+    padding: 16px 42px;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #59a1f3, #2b8eff);
+    color: white;
+    cursor: pointer;
+    width: auto;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(89,161,243,0.5);
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* ===== Message Box ===== */
+.message-box {
+    margin-top: 28px;
+    padding: 24px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,#ff416c, #ff4b2b);
+    color: white;
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    transition: all 0.8s ease;
+    box-shadow: 0 15px 40px rgba(255,118,180,0.5);
+}
+
+.message-box.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ===== Text ===== */
+#message {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+#subMessage {
+    font-size: 16px;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* ===== Typing ===== */
+.typing {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid white;
+    animation: typing 2s steps(20) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* ===== Floating Hearts ===== */
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: float 6s linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(1);
+    }
+    100% {
+        transform: translateY(-120px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* ===== MOBILE OPTIMIZATION ===== */
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 38px 26px;
+        border-radius: 26px;
+        animation: heartbeat 3.2s ease-in-out infinite;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px 0;
+        font-size: 16px;
+    }
+
+    #message {
+        font-size: 22px;
+    }
+
+    #subMessage {
+        font-size: 14px;
+    }
+
+    .message-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <button onclick="showMessage()">Open Message 💌</button>
+
+    <div class="message-box" id="box">
+        <div id="message">Miss You Sai... 💖</div>
+        <div id="subMessage">Still thinking of you.</div>
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    const box = document.getElementById("box");
+    const msg = document.getElementById("message");
+
+    box.classList.add("show");
+    msg.classList.add("typing");
+}
+</script>
+
+</body>
+</html>
